@@ -6,6 +6,11 @@
 /*.png
 /*.txt
 
+# Unused large assets
+assets/poster-1.png
+assets/photos-1.png
+assets/poster-new-1.png
+
 # OS files
 .DS_Store
 Thumbs.db
