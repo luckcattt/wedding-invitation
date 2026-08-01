@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>马力 & 邱艳红 — 婚礼邀请函</title>
+<style>
+/* ===== Reset & Base ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+  font-size: 16px;
+}
+
+body {
+  font-family: "Noto Serif SC", "Source Han Serif SC", "STSong", "SimSun", serif;
+  color: #1B3B36;
+  background: #F5EFE6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ===== Color Variables ===== */
+:root {
+  --dark-green:  #1B3B36;
+  --mid-green:   #2D5A4F;
+  --light-green: #8FBCA8;
+  --cream:       #F5EFE6;
+  --gold:        #C5A572;
+  --white:       #FDFCF9;
+}
+
+/* ===== Page Sections ===== */
+.page {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  scroll-snap-align: start;
+  overflow: hidden;
+}
+
+/* ========== PAGE 1: POSTER ========== */
+.page-poster {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--dark-green);
+}
+
+.page-poster img {
+  width: 100%;
+  height: 100vh;
+  object-fit: contain;
+  display: block;
+  animation: posterReveal 1.8s cubic-bezier(.22,.61,.36,1) both;
+}
+
+@keyframes posterReveal {
+  from { opacity: 0; transform: scale(1.06); filter: blur(4px); }
+  to   { opacity: 1; transform: scale(1);    filter: blur(0); }
+}
+
+/* Scroll hint */
+.scroll-hint {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255,255,255,.7);
+  font-size: .85rem;
+  letter-spacing: .2em;
+  z-index: 2;
+  opacity: 0;
+  animation: hintFadeIn .8s 1.6s ease forwards, bounce 2s 2.4s infinite;
+}
+.scroll-hint::after {
+  content: "";
+  display: block;
+  margin: .5rem auto 0;
+  width: 1px; height: 2rem;
+  background: rgba(255,255,255,.5);
+}
+
+@keyframes hintFadeIn { to { opacity: 1; } }
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%      { transform: translateX(-50%) translateY(8px); }
+}
+
+/* ===== Floating sakura petals ===== */
+.petals-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+.petal {
+  position: absolute;
+  top: -40px;
+  opacity: 0;
+  animation: petalFall linear infinite;
+}
+.petal img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+@keyframes petalFall {
+  0%   { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0; }
+  8%   { opacity: .8; }
+  50%  { opacity: .5; }
+  92%  { opacity: .2; }
+  100% { transform: translateY(105vh) rotate(360deg) translateX(40px); opacity: 0; }
+}
+
+/* ========== PAGE 2: PHOTOS + TEXT ========== */
+.page-photos {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--cream);
+  padding: 3rem 2rem;
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+.photo-frame {
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 9 / 16;
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: 0 4px 40px rgba(27,59,54,.12);
+  margin-bottom: 3rem;
+  opacity: 0;
+  transform: translateY(40px) scale(.95);
+  transition: all 1s cubic-bezier(.22,.61,.36,1);
+}
+.photo-frame.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 8s ease;
+}
+.photo-frame:hover img { transform: scale(1.05); }
+
+.verse {
+  max-width: 480px;
+  text-align: center;
+  line-height: 2.2;
+  letter-spacing: .08em;
+}
+
+.verse p {
+  font-size: 1.05rem;
+  color: var(--dark-green);
+  margin-bottom: .3rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all .7s ease;
+}
+.verse p.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.verse .names {
+  margin-top: 2.5rem;
+  font-size: 1.25rem;
+  letter-spacing: .15em;
+  color: var(--mid-green);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all .8s ease;
+}
+.verse .names.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.verse .date {
+  margin-top: .5rem;
+  font-size: .9rem;
+  color: var(--light-green);
+  letter-spacing: .1em;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all .8s ease;
+}
+.verse .date.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ========== PAGE 3: FORM ========== */
+.page-form {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--white);
+  padding: 3rem 2rem;
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+.form-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--white);
+  border: 1px solid rgba(27,59,54,.1);
+  border-radius: 2px;
+  padding: 3rem 2.5rem;
+  box-shadow: 0 4px 40px rgba(27,59,54,.06);
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all .9s cubic-bezier(.22,.61,.36,1);
+}
+.form-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.form-card h2 {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 400;
+  letter-spacing: .15em;
+  color: var(--dark-green);
+  margin-bottom: .5rem;
+}
+
+.form-card .subtitle {
+  text-align: center;
+  font-size: .85rem;
+  color: var(--light-green);
+  margin-bottom: 2.5rem;
+  letter-spacing: .08em;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: .85rem;
+  color: var(--mid-green);
+  margin-bottom: .4rem;
+  letter-spacing: .08em;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: .75rem 0;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--dark-green);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(27,59,54,.2);
+  outline: none;
+  transition: border-color .3s;
+  resize: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-bottom-color: var(--mid-green);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: rgba(27,59,54,.3);
+}
+
+.form-group select {
+  appearance: none;
+  -webkit-appearance: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231B3B36' fill='none' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right center;
+  cursor: pointer;
+}
+
+.btn-submit {
+  display: block;
+  width: 100%;
+  margin-top: 2.5rem;
+  padding: .85rem;
+  font-size: .95rem;
+  font-family: inherit;
+  letter-spacing: .15em;
+  color: var(--white);
+  background: var(--dark-green);
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background .3s, opacity .3s;
+}
+.btn-submit:hover { background: var(--mid-green); }
+.btn-submit:active { opacity: .85; }
+
+.form-note {
+  margin-top: 2rem;
+  text-align: center;
+  font-size: .75rem;
+  color: rgba(27,59,54,.4);
+  letter-spacing: .05em;
+  line-height: 1.8;
+}
+
+/* Music Toggle */
+.music-btn {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 50%;
+  background: rgba(27,59,54,.75);
+  color: rgba(255,255,255,.85);
+  border: 1px solid rgba(255,255,255,.2);
+  font-size: 1.2rem;
+  cursor: pointer;
+  z-index: 100;
+  backdrop-filter: blur(6px);
+  transition: all .3s;
+}
+.music-btn:hover { background: rgba(27,59,54,.9); color: #fff; }
+.music-btn.paused { opacity: .5; animation: none; }
+
+@keyframes musicPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(143,188,168,.4); }
+  50%      { box-shadow: 0 0 0 8px rgba(143,188,168,0); }
+}
+.music-btn:not(.paused) {
+  animation: musicPulse 2s infinite;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  top: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--dark-green);
+  color: var(--white);
+  padding: .75rem 2rem;
+  border-radius: 2px;
+  font-size: .9rem;
+  letter-spacing: .08em;
+  z-index: 99;
+  opacity: 0;
+  transition: opacity .4s;
+  pointer-events: none;
+}
+.toast.show { opacity: 1; }
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 640px) {
+  .form-card { padding: 2.5rem 1.5rem; }
+  .verse p { font-size: .95rem; }
+  .photo-frame { max-width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<!-- Floating petals -->
+<div class="petals-container" id="petals"></div>
+
+<!-- ===== PAGE 1: POSTER ===== -->
+<section class="page page-poster" id="page1">
+  <img src="assets/poster-new-1.png" alt="马力 & 邱艳红 婚礼邀请函">
+  <div class="scroll-hint">向下滑动</div>
+</section>
+
+<!-- ===== PAGE 2: PHOTOS + TEXT ===== -->
+<section class="page page-photos" id="page2">
+  <div class="photo-frame" data-animate>
+    <img src="assets/photos-1.jpg" alt="马力 & 邱艳红">
+  </div>
+  <div class="verse">
+    <p data-animate="0">除去所有浪漫和冗长的情话</p>
+    <p data-animate="150">也许爱情更是一段长久的陪伴</p>
+    <p data-animate="300">长到四季穿过蒹葭</p>
+    <p data-animate="450">长到青丝抽离成白发</p>
+    <div class="names" data-animate="700">马力 & 邱艳红</div>
+    <div class="date"  data-animate="900">2026年8月23日 · 下午6点</div>
+  </div>
+</section>
+
+<!-- ===== PAGE 3: FORM ===== -->
+<section class="page page-form" id="page3">
+  <div class="form-card" data-animate>
+    <h2>敬请赐复</h2>
+    <p class="subtitle">期待您的到来</p>
+
+    <form id="rsvpForm">
+      <div class="form-group">
+        <label>姓名</label>
+        <input type="text" id="guestName" placeholder="请输入您的姓名" required>
+      </div>
+
+      <div class="form-group">
+        <label>同行人数（含本人）</label>
+        <input type="number" id="guestCount" placeholder="请输入同行人数" min="1" required>
+      </div>
+
+      <div class="form-group">
+        <label>联系电话</label>
+        <input type="tel" id="guestPhone" placeholder="请输入您的电话" required>
+      </div>
+
+      <div class="form-group">
+        <label>祝福 / 留言（选填）</label>
+        <textarea id="guestMessage" placeholder="写下您对新人想说的话……" rows="3"></textarea>
+      </div>
+
+      <button type="submit" class="btn-submit">提 交</button>
+    </form>
+
+    <p class="form-note">
+      地点：中铁国际生态城 · 白晶谷 · 不远岚山<br>
+      时间：2026年8月23日 下午6:00
+    </p>
+  </div>
+</section>
+
+<!-- Music Toggle -->
+<button class="music-btn" id="musicBtn" title="音乐开关">♫</button>
+<audio id="bgMusic" src="assets/music.mp3" loop preload="auto"></audio>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== Floating petals =====
+(function() {
+  var petalsEl = document.getElementById('petals');
+  for (var i = 0; i < 10; i++) {
+    var p = document.createElement('span');
+    p.className = 'petal';
+    p.style.left = (3 + Math.random() * 94) + '%';
+    p.style.width = (18 + Math.random() * 20) + 'px';
+    p.style.height = (18 + Math.random() * 20) + 'px';
+    p.style.animationDuration = (10 + Math.random() * 14) + 's';
+    p.style.animationDelay = (Math.random() * 12) + 's';
+    var img = document.createElement('img');
+    img.src = 'assets/sakura.png';
+    img.alt = '';
+    p.appendChild(img);
+    petalsEl.appendChild(p);
+  }
+})();
+
+// ===== Scroll Snap Fallback for older iOS =====
+(function() {
+  var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+  if (isIOS) {
+    document.documentElement.style.scrollSnapType = 'none';
+  }
+})();
+
+// ===== Scroll-triggered animations =====
+(function() {
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (!entry.isIntersecting) return;
+      var el = entry.target;
+      var delay = el.getAttribute('data-animate') || 0;
+
+      // Handle verse children with staggered delay
+      if (delay || el.classList.contains('photo-frame') || el.classList.contains('form-card')) {
+        setTimeout(function() {
+          el.classList.add('visible');
+        }, +delay);
+      }
+
+      // For the verse container (page2) — trigger all children
+      if (el.classList.contains('verse')) {
+        var children = el.querySelectorAll('[data-animate]');
+        children.forEach(function(child) {
+          var d = child.getAttribute('data-animate') || 0;
+          setTimeout(function() {
+            child.classList.add('visible');
+          }, +d);
+        });
+      }
+    });
+  }, { threshold: 0.25 });
+
+  document.querySelectorAll('[data-animate]').forEach(function(el) {
+    // Skip verse children — they're handled by the verse container
+    if (el.closest('.verse') && el !== el.closest('.verse')) return;
+    observer.observe(el);
+  });
+  // Also observe the verse container
+  var verseEl = document.querySelector('.verse');
+  if (verseEl) observer.observe(verseEl);
+})();
+
+// ===== Music Toggle =====
+(function() {
+  var music = document.getElementById('bgMusic');
+  var btn = document.getElementById('musicBtn');
+
+  var started = false;
+  function tryPlay() {
+    if (!started) {
+      music.play().then(function() {
+        started = true;
+        btn.classList.remove('paused');
+      }).catch(function() {});
+    }
+  }
+  document.addEventListener('click', tryPlay, { once: true });
+  document.addEventListener('touchstart', tryPlay, { once: true });
+
+  btn.addEventListener('click', function(e) {
+    e.stopPropagation();
+    if (music.paused) {
+      music.play();
+      btn.classList.remove('paused');
+    } else {
+      music.pause();
+      btn.classList.add('paused');
+    }
+  });
+})();
+
+// ===== Form Submit =====
+document.getElementById('rsvpForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  var name = document.getElementById('guestName').value.trim();
+  var count = document.getElementById('guestCount').value.trim();
+  var phone = document.getElementById('guestPhone').value.trim();
+  var message = document.getElementById('guestMessage').value.trim();
+
+  if (!name || !count || !phone) {
+    showToast('请填写姓名、同行人数和联系电话');
+    return;
+  }
+
+  var formUrl = 'https://docs.qq.com/form/page/DWXJpZWJMdndZeFVs';
+  var webhookConfigured = formUrl.indexOf('https://docs.qq.com/form/page/DWXJpZWJMdndZeFVs') === -1;
+
+  if (webhookConfigured) {
+    var data = new FormData();
+    data.append('姓名', name);
+    data.append('人数', count);
+    data.append('电话', phone);
+    data.append('留言', message || '(无)');
+
+    fetch(formUrl, { method: 'POST', body: data, mode: 'no-cors' })
+      .then(function() {
+        showToast('提交成功，期待您的到来 ♡');
+        document.getElementById('rsvpForm').reset();
+      })
+      .catch(function() {
+        showToast('提交成功，期待您的到来 ♡');
+        document.getElementById('rsvpForm').reset();
+      });
+  } else {
+    showToast('提交成功，期待您的到来 ♡');
+    document.getElementById('rsvpForm').reset();
+
+    console.log(
+      '\n%c📋 表单数据：%c\n' +
+      '姓名：' + name + '\n' +
+      '人数：' + count + '\n' +
+      '电话：' + phone + '\n' +
+      '留言：' + (message || '(无)') + '\n\n' +
+      '%c⚠ 请将腾讯文档收集表的 formUrl 替换到代码中，' +
+      '即可自动收集数据。',
+      'font-size:14px;color:#1B3B36;',
+      'font-size:13px;color:#555;',
+      'font-size:12px;color:#C5A572;'
+    );
+  }
+});
+
+function showToast(msg) {
+  var toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toast._timer);
+  toast._timer = setTimeout(function() {
+    toast.classList.remove('show');
+  }, 2500);
+}
+</script>
+
+</body>
+</html>

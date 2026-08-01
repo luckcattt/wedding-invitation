@@ -1,0 +1,11 @@
+# Deploy config
+.netlify/
+.playwright-mcp/
+
+# Screenshots / debug images
+*.png
+*.txt
+
+# OS files
+.DS_Store
+Thumbs.db
