@@ -2,9 +2,9 @@
 .netlify/
 .playwright-mcp/
 
-# Screenshots / debug images
-*.png
-*.txt
+# Screenshots / debug images (only in root)
+/*.png
+/*.txt
 
 # OS files
 .DS_Store
