@@ -555,42 +555,25 @@ document.getElementById('rsvpForm').addEventListener('submit', function(e) {
     return;
   }
 
-  var formUrl = 'https://docs.qq.com/form/page/DWXJpZWJMdndZeFVs';
-  var webhookConfigured = formUrl.indexOf('https://docs.qq.com/form/page/DWXJpZWJMdndZeFVs') === -1;
+  var formUrl = 'https://formspree.io/f/mgogjawz';
+  var data = new FormData();
+  data.append('姓名', name);
+  data.append('同行人数', count);
+  data.append('联系电话', phone);
+  data.append('祝福留言', message || '(无)');
 
-  if (webhookConfigured) {
-    var data = new FormData();
-    data.append('姓名', name);
-    data.append('人数', count);
-    data.append('电话', phone);
-    data.append('留言', message || '(无)');
-
-    fetch(formUrl, { method: 'POST', body: data, mode: 'no-cors' })
-      .then(function() {
+  fetch(formUrl, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
+    .then(function(res) {
+      if (res.ok) {
         showToast('提交成功，期待您的到来 ♡');
         document.getElementById('rsvpForm').reset();
-      })
-      .catch(function() {
-        showToast('提交成功，期待您的到来 ♡');
-        document.getElementById('rsvpForm').reset();
-      });
-  } else {
-    showToast('提交成功，期待您的到来 ♡');
-    document.getElementById('rsvpForm').reset();
-
-    console.log(
-      '\n%c📋 表单数据：%c\n' +
-      '姓名：' + name + '\n' +
-      '人数：' + count + '\n' +
-      '电话：' + phone + '\n' +
-      '留言：' + (message || '(无)') + '\n\n' +
-      '%c⚠ 请将腾讯文档收集表的 formUrl 替换到代码中，' +
-      '即可自动收集数据。',
-      'font-size:14px;color:#1B3B36;',
-      'font-size:13px;color:#555;',
-      'font-size:12px;color:#C5A572;'
-    );
-  }
+      } else {
+        showToast('提交失败，请稍后再试');
+      }
+    })
+    .catch(function() {
+      showToast('提交失败，请检查网络后重试');
+    });
 });
 
 function showToast(msg) {
